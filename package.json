@@ -1,0 +1,48 @@
+{
+  "name": "sekul",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node scripts/vitest-safe.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "admin:jadikan": "tsx scripts/jadikan-admin.ts",
+    "test:db": "tsx scripts/test-db.ts",
+    "peta": "node scripts/peta.mjs",
+    "cek:kontras": "node scripts/cek-kontras.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.4.1",
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.77.0",
+    "next": "16.4.6",
+    "next-auth": "5.0.0-beta.32",
+    "prisma": "6.4.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcryptjs": "^3.0.0",
+    "@types/leaflet": "^1.9.22",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.1"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

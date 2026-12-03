@@ -1,0 +1,354 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  passwordHash  String?
+  image         String?
+  role          String    @default("CUSTOMER") // CUSTOMER, SELLER, ADMIN
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sellerProfile SellerProfile?
+  reviews       Review[]
+  carts         Cart[]
+  addresses     Address[]
+  voucherUsages VoucherUsage[]
+  orders        Order[]
+}
+
+model SellerProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  farmName    String
+  location    String
+  bio         String?
+  verified    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products    Product[]
+
+  @@index([location])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  icon        String?
+  description String?
+  products    Product[]
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  description   String
+  categoryId    String
+  sellerId      String
+  imageUrl      String
+  harvestedAt   DateTime
+  storageInfo   String
+  isPromo       Boolean   @default(false)
+  promoPercent  Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  category      Category      @relation(fields: [categoryId], references: [id])
+  seller        SellerProfile @relation(fields: [sellerId], references: [id])
+  variants      ProductVariant[]
+  reviews       Review[]
+  bundleItems   BundleItem[]
+
+  @@index([categoryId])
+  @@index([sellerId])
+  @@index([harvestedAt])
+  @@index([isPromo])
+  @@index([createdAt])
+}
+
+model ProductVariant {
+  id          String   @id @default(cuid())
+  productId   String
+  unit        String   // "gr", "kg", "ikat", "pack"
+  unitWeight  Int      // in grams or unit quantity
+  price       Int      // IDR (original price)
+  stock       Int      @default(0)
+  isDefault   Boolean  @default(false)
+
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+
+  @@index([productId])
+  @@index([price])
+  @@index([stock])
+}
+
+model Bundle {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  description String
+  price       Int          // IDR
+  originalPrice Int        // IDR
+  imageUrl    String
+  isAvailable Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  items       BundleItem[]
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+
+  @@index([isAvailable])
+}
+
+model BundleItem {
+  id          String   @id @default(cuid())
+  bundleId    String
+  productId   String
+  quantity    Int      @default(1)
+  unitLabel   String
+
+  bundle      Bundle   @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  product     Product  @relation(fields: [productId], references: [id])
+
+  @@index([bundleId])
+  @@index([productId])
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  productId   String
+  userId      String
+  rating      Int      @default(5)
+  comment     String
+  createdAt   DateTime @default(now())
+
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([userId])
+}
+
+// ================= FASE 2: KERANJANG, ALAMAT, CHECKOUT & VOUCHER =================
+
+model Cart {
+  id          String     @id @default(cuid())
+  userId      String?    // null jika tamu
+  guestToken  String?    @unique // token di cookie httpOnly untuk tamu
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  user        User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       CartItem[]
+
+  @@index([userId])
+  @@index([guestToken])
+}
+
+model CartItem {
+  id          String          @id @default(cuid())
+  cartId      String
+  variantId   String?         // untuk produk satuan
+  bundleId    String?         // untuk paket hemat
+  quantity    Int             @default(1)
+  notes       String?         // maks 140 karakter catatan belanja
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  cart        Cart            @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variant     ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  bundle      Bundle?         @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  // Wajib tepat satu terisi — dijaga validasi di src/app/actions/cart.ts
+  @@index([cartId])
+  @@index([variantId])
+  @@index([bundleId])
+}
+
+model Address {
+  id          String    @id @default(cuid())
+  userId      String
+  recipient   String
+  phoneNumber String
+  street      String
+  subdistrict String?   // Kelurahan
+  district    String?   // Kecamatan
+  city        String?   // Kota / Kabupaten
+  postalCode  String?
+  benchmark   String?   // Patokan / catatan kurir maks 140 karakter
+  latitude    Float?
+  longitude   Float?
+  isDefault   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model StoreSettings {
+  id              String   @id @default("toko_utama")
+  tokoLat         Float?
+  tokoLng         Float?
+  ratePerKm       Int      @default(5000)
+  roadFactor      Float    @default(1.3)
+  maxDistanceKm   Int      @default(20)
+  minSpend        Int      @default(30000)
+  freeShippingMin Int      @default(100000)
+  maxDaysAhead    Int      @default(14)
+  updatedAt       DateTime @updatedAt
+}
+
+model TanggalLibur {
+  id        String   @id @default(cuid())
+  date      DateTime @unique
+  reason    String
+  createdAt DateTime @default(now())
+}
+
+model Voucher {
+  id             String         @id @default(cuid())
+  code           String         @unique
+  name           String
+  description    String?
+  discountType   String         // "PERCENT" atau "FIXED"
+  discountValue  Int            // persen atau nominal IDR
+  maxDiscount    Int?           // batas maksimal diskon untuk tipe PERCENT
+  minSpend       Int            @default(0) // minimal belanja
+  quota          Int            @default(100) // sisa kuota penggunaan
+  maxPerUser     Int            @default(1) // batas pakai per akun user
+  startsAt       DateTime
+  expiresAt      DateTime
+  isActive       Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+
+  usages         VoucherUsage[]
+
+  @@index([code])
+  @@index([isActive])
+}
+
+model VoucherUsage {
+  id          String    @id @default(cuid())
+  voucherId   String
+  userId      String
+  orderId     String?   // terisi saat checkout/order
+  usedAt      DateTime  @default(now())
+
+  voucher     Voucher   @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order       Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([voucherId])
+  @@index([userId])
+  @@index([orderId])
+}
+
+// ==========================================
+// FASE 3: PESANAN & PEMBAYARAN QRIS MANUAL
+// ==========================================
+
+model Order {
+  id               String       @id @default(cuid())
+  orderNumber      String       @unique // RNS-YYMMDD-XXXX
+  userId           String
+  status           String       @default("MENUNGGU_PEMBAYARAN") // MENUNGGU_PEMBAYARAN, DIPROSES, DIKEMAS, DIKIRIM, SELESAI, DIBATALKAN
+
+  // Salinan Rincian Biaya
+  subtotal         Int
+  discountAmount   Int          @default(0)
+  shippingFee      Int          @default(0)
+  total            Int
+
+  // Salinan Alamat Pengiriman
+  recipientName    String
+  phoneNumber      String
+  streetAddress    String
+  district         String?
+  city             String?
+  postalCode       String?
+  benchmark        String?
+  latitude         Float?
+  longitude        Float?
+  distanceKm       Int?         // Snapshot jarak dalam km (dibulatkan ke atas)
+  ratePerKm        Int?         // Snapshot tarif per km (misal 5000)
+
+  // Salinan Jadwal Kirim
+  deliverySlotId   String       // pagi, siang, sore
+  deliverySlotTime String
+  deliveryDate     DateTime?
+
+  // Kode Voucher yang Digunakan (snapshot)
+  voucherCode      String?
+
+  // Batas Waktu & Penandaan Pembayaran
+  expiresAt        DateTime
+  paymentMarkedAt  DateTime?
+
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items            OrderItem[]
+  statusHistory    OrderStatusHistory[]
+  voucherUsages    VoucherUsage[]
+
+  @@index([userId])
+  @@index([status, expiresAt])
+}
+
+model OrderItem {
+  id              String          @id @default(cuid())
+  orderId         String
+  variantId       String?
+  bundleId        String?
+
+  // Snapshot data produk saat dipesan
+  productName     String
+  unitName        String          // e.g. "ikat", "500 gr", "Paket Hemat"
+  price           Int             // harga final satuan saat dipesan
+  quantity        Int
+  notes           String?         // catatan pelanggan
+
+  // Snapshot rincian isi paket (JSON string: [{ varianId, nama, satuan, perPaket }])
+  bundleItemsSnapshot String?
+
+  createdAt       DateTime        @default(now())
+
+  order           Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant         ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  bundle          Bundle?         @relation(fields: [bundleId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([variantId])
+  @@index([bundleId])
+}
+
+model OrderStatusHistory {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String
+  actorId   String?  // userId admin atau pelanggan, null jika sistem otomatis
+  notes     String?  // maks 200 karakter
+  createdAt DateTime @default(now())
+
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([createdAt])
+}

@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\src\app\admin\pesanan\loading.tsx" "src/app/admin/pesanan/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\admin\pesanan\page.tsx" "src/app/admin/pesanan/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\admin\pesanan\[id]\loading.tsx" "src/app/admin/pesanan/[id]/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\admin\pesanan\[id]\page.tsx" "src/app/admin/pesanan/[id]/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\api\auth\[...nextauth]\route.ts" "src/app/api/auth/[...nextauth]/route.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\api\cron\expire-orders\route.ts" "src/app/api/cron/expire-orders/route.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\api\lokasi\balik\route.ts" "src/app/api/lokasi/balik/route.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\api\lokasi\cari\route.ts" "src/app/api/lokasi/cari/route.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\api\lokasi\ongkir\route.ts" "src/app/api/lokasi/ongkir/route.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\api\search\suggest\route.ts" "src/app/api/search/suggest/route.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\checkout\loading.tsx" "src/app/checkout/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\checkout\page.tsx" "src/app/checkout/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\daftar\page.tsx" "src/app/daftar/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\keranjang\loading.tsx" "src/app/keranjang/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\keranjang\page.tsx" "src/app/keranjang/page.tsx"
+bye

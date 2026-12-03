@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\paket-tumis-kangkung-sambal-terasi.svg" "public/images/placeholders/paket-tumis-kangkung-sambal-terasi.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\pepaya-california-manis.svg" "public/images/placeholders/pepaya-california-manis.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\pisang-cavendish-lokal.svg" "public/images/placeholders/pisang-cavendish-lokal.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\sawi-hijau-caisim.svg" "public/images/placeholders/sawi-hijau-caisim.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\sawi-putih.svg" "public/images/placeholders/sawi-putih.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\selada-keriting-hijau.svg" "public/images/placeholders/selada-keriting-hijau.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\semangka-merah-non-biji.svg" "public/images/placeholders/semangka-merah-non-biji.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\sereh-dapur-wangi.svg" "public/images/placeholders/sereh-dapur-wangi.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\tahu-bakso-sapi-segar.svg" "public/images/placeholders/tahu-bakso-sapi-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\tahu-kuning-bandung-asli.svg" "public/images/placeholders/tahu-kuning-bandung-asli.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\tahu-pong-renyah.svg" "public/images/placeholders/tahu-pong-renyah.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\tahu-putih-sutra-lembut.svg" "public/images/placeholders/tahu-putih-sutra-lembut.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\tempe-tradisional-daun-pisang.svg" "public/images/placeholders/tempe-tradisional-daun-pisang.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\terong-ungu.svg" "public/images/placeholders/terong-ungu.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\tomat-mawar-lembang.svg" "public/images/placeholders/tomat-mawar-lembang.svg"
+bye

@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kemiri-bulat-kupas.svg" "public/images/placeholders/kemiri-bulat-kupas.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kencur-wangi.svg" "public/images/placeholders/kencur-wangi.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kentang-dieng-super.svg" "public/images/placeholders/kentang-dieng-super.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kunyit-empu-kuning.svg" "public/images/placeholders/kunyit-empu-kuning.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\labu-siam-acar.svg" "public/images/placeholders/labu-siam-acar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\lengkuas-muda.svg" "public/images/placeholders/lengkuas-muda.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\mangga-harum-manis.svg" "public/images/placeholders/mangga-harum-manis.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\melon-sky-rocket.svg" "public/images/placeholders/melon-sky-rocket.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\mentimun-lalap.svg" "public/images/placeholders/mentimun-lalap.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\nanas-madu-pemalang.svg" "public/images/placeholders/nanas-madu-pemalang.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\pakcoy-manis.svg" "public/images/placeholders/pakcoy-manis.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\paket-buah-meja-segar.svg" "public/images/placeholders/paket-buah-meja-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\paket-bumbu-dapur-dasar.svg" "public/images/placeholders/paket-bumbu-dapur-dasar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\paket-sayur-bening-segar.svg" "public/images/placeholders/paket-sayur-bening-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\paket-sop-sehat-komplit.svg" "public/images/placeholders/paket-sop-sehat-komplit.svg"
+bye

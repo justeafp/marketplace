@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\src\lib\rate-limit.test.ts" "src/lib/rate-limit.test.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\rate-limit.ts" "src/lib/rate-limit.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\schemas.ts" "src/lib/schemas.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\utils.ts" "src/lib/utils.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\types\next-auth.d.ts" "src/types/next-auth.d.ts"
+put "C:\Users\Administrator\Downloads\sekul\public\file.svg" "public/file.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\globe.svg" "public/globe.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\next.svg" "public/next.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\qris.png" "public/qris.png"
+put "C:\Users\Administrator\Downloads\sekul\public\vercel.svg" "public/vercel.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\window.svg" "public/window.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\alpukat-mentega-jumbo.svg" "public/images/placeholders/alpukat-mentega-jumbo.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\bawang-merah-brebes.svg" "public/images/placeholders/bawang-merah-brebes.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\bawang-putih-kating.svg" "public/images/placeholders/bawang-putih-kating.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\bayam-hijau-segar.svg" "public/images/placeholders/bayam-hijau-segar.svg"
+bye

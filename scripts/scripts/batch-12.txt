@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\ubi-cilembu-madu.svg" "public/images/placeholders/ubi-cilembu-madu.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\wortel-berastagi-lokal.svg" "public/images/placeholders/wortel-berastagi-lokal.svg"
+put "C:\Users\Administrator\Downloads\sekul\scripts\cek-kontras.mjs" "scripts/cek-kontras.mjs"
+put "C:\Users\Administrator\Downloads\sekul\scripts\generate-placeholders.ts" "scripts/generate-placeholders.ts"
+put "C:\Users\Administrator\Downloads\sekul\scripts\jadikan-admin.ts" "scripts/jadikan-admin.ts"
+put "C:\Users\Administrator\Downloads\sekul\scripts\make-batches.ps1" "scripts/make-batches.ps1"
+put "C:\Users\Administrator\Downloads\sekul\scripts\peta.mjs" "scripts/peta.mjs"
+put "C:\Users\Administrator\Downloads\sekul\scripts\seed-phase2.ts" "scripts/seed-phase2.ts"
+put "C:\Users\Administrator\Downloads\sekul\scripts\sftp-probe.txt" "scripts/sftp-probe.txt"
+put "C:\Users\Administrator\Downloads\sekul\scripts\test-db.ts" "scripts/test-db.ts"
+put "C:\Users\Administrator\Downloads\sekul\scripts\verify-phase2.ts" "scripts/verify-phase2.ts"
+put "C:\Users\Administrator\Downloads\sekul\scripts\verify-routes.ts" "scripts/verify-routes.ts"
+put "C:\Users\Administrator\Downloads\sekul\scripts\vitest-safe.mjs" "scripts/vitest-safe.mjs"
+put "C:\Users\Administrator\Downloads\sekul\tests\order-db.test.ts" "tests/order-db.test.ts"
+put "C:\Users\Administrator\Downloads\sekul\tests\order.test.ts" "tests/order.test.ts"
+bye

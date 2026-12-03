@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jagung-manis-kupas.svg" "public/images/placeholders/jagung-manis-kupas.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jahe-merah-segar.svg" "public/images/placeholders/jahe-merah-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jamur-enoki-segar.svg" "public/images/placeholders/jamur-enoki-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jamur-kancing-champignon.svg" "public/images/placeholders/jamur-kancing-champignon.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jamur-kuping-basah.svg" "public/images/placeholders/jamur-kuping-basah.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jamur-shimeji-cokelat.svg" "public/images/placeholders/jamur-shimeji-cokelat.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jamur-tiram-putih.svg" "public/images/placeholders/jamur-tiram-putih.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jeruk-nipis-peras.svg" "public/images/placeholders/jeruk-nipis-peras.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\jeruk-siem-pontianak.svg" "public/images/placeholders/jeruk-siem-pontianak.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kacang-hijau-kupas.svg" "public/images/placeholders/kacang-hijau-kupas.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kacang-merah-basah-segar.svg" "public/images/placeholders/kacang-merah-basah-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kacang-tanah-kupas-bersih.svg" "public/images/placeholders/kacang-tanah-kupas-bersih.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kale-keriting-hidroponik.svg" "public/images/placeholders/kale-keriting-hidroponik.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kangkung-akar.svg" "public/images/placeholders/kangkung-akar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\kembang-kol-segar.svg" "public/images/placeholders/kembang-kol-segar.svg"
+bye

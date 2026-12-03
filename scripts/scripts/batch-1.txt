@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\src\app\favicon.ico" "src/app/favicon.ico"
+put "C:\Users\Administrator\Downloads\sekul\src\app\globals.css" "src/app/globals.css"
+put "C:\Users\Administrator\Downloads\sekul\src\app\layout.tsx" "src/app/layout.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\loading.tsx" "src/app/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\page.tsx" "src/app/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\template.tsx" "src/app/template.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\actions\address.ts" "src/app/actions/address.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\actions\admin-pengiriman.ts" "src/app/actions/admin-pengiriman.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\actions\auth.ts" "src/app/actions/auth.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\actions\cart.ts" "src/app/actions/cart.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\actions\order.ts" "src/app/actions/order.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\actions\voucher.ts" "src/app/actions/voucher.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\app\admin\pengiriman\AdminPengirimanClient.tsx" "src/app/admin/pengiriman/AdminPengirimanClient.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\admin\pengiriman\loading.tsx" "src/app/admin/pengiriman/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\admin\pengiriman\page.tsx" "src/app/admin/pengiriman/page.tsx"
+bye

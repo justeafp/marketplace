@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\src\components\ui\Skeleton.tsx" "src/components/ui/Skeleton.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\auth.ts" "src/lib/auth.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\bundle.ts" "src/lib/bundle.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\cart.ts" "src/lib/cart.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\format.ts" "src/lib/format.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\kalender.ts" "src/lib/kalender.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\nominatim.test.ts" "src/lib/nominatim.test.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\nominatim.ts" "src/lib/nominatim.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\notify.ts" "src/lib/notify.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\ongkir.ts" "src/lib/ongkir.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\order.ts" "src/lib/order.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\pengaturan.ts" "src/lib/pengaturan.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\pricing.test.ts" "src/lib/pricing.test.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\pricing.ts" "src/lib/pricing.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\lib\prisma.ts" "src/lib/prisma.ts"
+bye

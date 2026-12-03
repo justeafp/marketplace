@@ -1,0 +1,9 @@
+pwd
+ls src
+ls src/app
+ls src/components
+ls src/lib
+ls public
+ls prisma
+bye
+

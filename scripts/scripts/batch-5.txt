@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\BottomNav.tsx" "src/components/layout/BottomNav.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\Footer.tsx" "src/components/layout/Footer.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\Navbar.tsx" "src/components/layout/Navbar.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\NavLink.tsx" "src/components/layout/NavLink.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\NavProgress.tsx" "src/components/layout/NavProgress.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\ThemeToggle.tsx" "src/components/layout/ThemeToggle.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\ToasterWrapper.tsx" "src/components/layout/ToasterWrapper.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\layout\UserNav.tsx" "src/components/layout/UserNav.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\order\OrderDetailClient.tsx" "src/components/order/OrderDetailClient.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\order\ReorderButton.tsx" "src/components/order/ReorderButton.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\ui\AddToCartButton.tsx" "src/components/ui/AddToCartButton.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\ui\Badge.tsx" "src/components/ui/Badge.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\ui\Button.tsx" "src/components/ui/Button.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\ui\Card.tsx" "src/components/ui/Card.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\ui\ProductImage.tsx" "src/components/ui/ProductImage.tsx"
+bye

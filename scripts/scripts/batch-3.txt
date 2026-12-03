@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\src\app\masuk\page.tsx" "src/app/masuk/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\paket\loading.tsx" "src/app/paket/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\paket\page.tsx" "src/app/paket/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\paket\[slug]\loading.tsx" "src/app/paket/[slug]/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\paket\[slug]\page.tsx" "src/app/paket/[slug]/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\pesanan\loading.tsx" "src/app/pesanan/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\pesanan\page.tsx" "src/app/pesanan/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\pesanan\[id]\loading.tsx" "src/app/pesanan/[id]/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\pesanan\[id]\page.tsx" "src/app/pesanan/[id]/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\produk\loading.tsx" "src/app/produk/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\produk\page.tsx" "src/app/produk/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\produk\[slug]\loading.tsx" "src/app/produk/[slug]/loading.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\app\produk\[slug]\page.tsx" "src/app/produk/[slug]/page.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\admin\AdminNavBanner.tsx" "src/components/admin/AdminNavBanner.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\admin\AdminOrderActions.tsx" "src/components/admin/AdminOrderActions.tsx"
+bye

@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\bayam-merah.svg" "public/images/placeholders/bayam-merah.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\beras-merah-organik-boyolali.svg" "public/images/placeholders/beras-merah-organik-boyolali.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\beras-pandan-wangi-cianjur.svg" "public/images/placeholders/beras-pandan-wangi-cianjur.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\buncis-baby-kenia.svg" "public/images/placeholders/buncis-baby-kenia.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\cabai-merah-keriting.svg" "public/images/placeholders/cabai-merah-keriting.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\cabai-rawit-merah-domba.svg" "public/images/placeholders/cabai-rawit-merah-domba.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-bawang-prei.svg" "public/images/placeholders/daun-bawang-prei.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-jeruk-purut-segar.svg" "public/images/placeholders/daun-jeruk-purut-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-katuk-segar.svg" "public/images/placeholders/daun-katuk-segar.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-kemangi-petik.svg" "public/images/placeholders/daun-kemangi-petik.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-pandan-wangi.svg" "public/images/placeholders/daun-pandan-wangi.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-salam-kering-petik.svg" "public/images/placeholders/daun-salam-kering-petik.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-seledri-batang.svg" "public/images/placeholders/daun-seledri-batang.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\daun-singkong-muda.svg" "public/images/placeholders/daun-singkong-muda.svg"
+put "C:\Users\Administrator\Downloads\sekul\public\images\placeholders\default.svg" "public/images/placeholders/default.svg"
+bye

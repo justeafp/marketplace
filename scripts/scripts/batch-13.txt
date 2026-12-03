@@ -1,0 +1,10 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\prisma\dev.db" "prisma/dev.db"
+put "C:\Users\Administrator\Downloads\sekul\prisma\schema.prisma" "prisma/schema.prisma"
+put "C:\Users\Administrator\Downloads\sekul\prisma\seed.ts" "prisma/seed.ts"
+put "C:\Users\Administrator\Downloads\sekul\prisma\test-fix-paket.db" "prisma/test-fix-paket.db"
+put "C:\Users\Administrator\Downloads\sekul\docs\PETA-OTOMATIS.md" "docs/PETA-OTOMATIS.md"
+put "C:\Users\Administrator\Downloads\sekul\docs\PETA.md" "docs/PETA.md"
+put "C:\Users\Administrator\Downloads\sekul\docs\PROGRESS.md" "docs/PROGRESS.md"
+put "C:\Users\Administrator\Downloads\sekul\anti-slop\audit-001-2026-11-24.md" "anti-slop/audit-001-2026-11-24.md"
+bye

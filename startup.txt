@@ -1,0 +1,26 @@
+# Pterodactyl custom startup command — web Next.js (rensth / toko.rensth.ai.id)
+#
+# Isi kolom "Startup Command" di panel Pterodactyl dengan SATU baris ini:
+
+bash ./start.sh
+
+# File start.sh di root melakukan: cd root → install dependensi (jika perlu)
+# → prisma generate → next build → next start pada PORT dari .env (10376).
+#
+# Variable Environment di panel Pterodactyl (wajib):
+#   PORT=10376
+#   HOSTNAME=0.0.0.0
+#   AUTH_TRUST_HOST=true
+#   AUTH_URL=https://toko.rensth.ai.id
+#   AUTH_SECRET=<secret dari .env>
+#   CRON_SECRET=<secret dari .env>
+#   APP_USER_AGENT=rensth-store/1.0 (kontak: admin@rensth.local)
+#   WA_ADMIN=6285746901737
+#   NAMA_QRIS=rensth store
+#   BATAS_BAYAR_MENIT=60
+#   NOMINATIM_URL=https://nominatim.openstreetmap.org
+#
+# Catatan: hosting Pterodactyl biasanya sudah expose PORT ke domain
+# toko.rensth.ai.id. Kalau panel menyediakan env PORT sendiri, hapus
+# PORT dari .env agar tidak konflik.
+

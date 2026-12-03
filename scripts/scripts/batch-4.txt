@@ -1,0 +1,17 @@
+pwd
+put "C:\Users\Administrator\Downloads\sekul\src\components\admin\CopyKoordinatButton.tsx" "src/components/admin/CopyKoordinatButton.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\auth\LoginForm.tsx" "src/components/auth/LoginForm.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\auth\RegisterForm.tsx" "src/components/auth/RegisterForm.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\cart\CartView.tsx" "src/components/cart/CartView.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\catalog\BundleCard.tsx" "src/components/catalog/BundleCard.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\catalog\DeliverySlotPicker.tsx" "src/components/catalog/DeliverySlotPicker.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\catalog\ProductCard.tsx" "src/components/catalog/ProductCard.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\catalog\ProductFilters.tsx" "src/components/catalog/ProductFilters.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\catalog\ProductVariantSelector.tsx" "src/components/catalog/ProductVariantSelector.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\catalog\SearchBar.tsx" "src/components/catalog/SearchBar.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\checkout\AlamatFormModal.tsx" "src/components/checkout/AlamatFormModal.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\checkout\CheckoutView.tsx" "src/components/checkout/CheckoutView.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\checkout\KalenderKirim.tsx" "src/components/checkout/KalenderKirim.tsx"
+put "C:\Users\Administrator\Downloads\sekul\src\components\checkout\PetaLokasi.test.ts" "src/components/checkout/PetaLokasi.test.ts"
+put "C:\Users\Administrator\Downloads\sekul\src\components\checkout\PetaLokasi.tsx" "src/components/checkout/PetaLokasi.tsx"
+bye

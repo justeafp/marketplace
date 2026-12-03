@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* Class-based dark mode — tambahkan class "dark" ke <html> */
+@variant dark (&:where(.dark, .dark *));
+
+/* Token semantik — kelas Tailwind merefer CSS variable, berubah otomatis saat .dark aktif */
+@theme inline {
+  /* Latar & permukaan */
+  --color-bg:        var(--theme-bg);
+  --color-surface:   var(--theme-surface);
+  --color-surface-2: var(--theme-surface-2);
+  --color-line:      var(--theme-line);
+
+  /* Teks */
+  --color-fg:    var(--theme-fg);
+  --color-muted: var(--theme-muted);
+
+  /* Primary */
+  --color-primary:      var(--theme-primary);
+  --color-primary-fg:   var(--theme-primary-fg);
+  --color-primary-soft: var(--theme-primary-soft);
+
+  /* Promo / oranye */
+  --color-promo:      var(--theme-promo);
+  --color-promo-fg:   var(--theme-promo-fg);
+  --color-promo-text: var(--theme-promo-text);
+
+  /* Peringatan (Warning) */
+  --color-warning:      var(--theme-warning);
+  --color-warning-soft: var(--theme-warning-soft);
+
+  /* Bahaya (Danger) */
+  --color-danger:      var(--theme-danger);
+  --color-danger-soft: var(--theme-danger-soft);
+
+  /* Fungsional (tidak ikut tema) */
+  --color-scrim: var(--theme-scrim);
+  --color-paper: var(--theme-paper);
+
+  /* Tipografi */
+  --font-heading: var(--font-bricolage), system-ui, sans-serif;
+  --font-body:    var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* ─── Tema terang ────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --dur-cepat: 120ms;
+  --dur: 200ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --theme-bg:           #FAF7F0;
+  --theme-surface:      #FFFFFF;
+  --theme-surface-2:    #F1EDE2;
+  --theme-line:         #E4DED2;
+  --theme-fg:           #1B1B18;
+  --theme-muted:        #5E5C52;
+  --theme-primary:      #1F4D2B;
+  --theme-primary-fg:   #FAF7F0;
+  --theme-primary-soft: #E3EDE1;
+  --theme-promo:        #E8742A;
+  --theme-promo-fg:     #1B1B18;
+  --theme-promo-text:   #A8481A;
+  --theme-warning:      #8A5A00;
+  --theme-warning-soft: #FBF0D5;
+  --theme-danger:       #B3261E;
+  --theme-danger-soft:  #FBE4E1;
+  --theme-scrim:        #000000;
+  --theme-paper:        #FFFFFF;
+}
+
+/* ─── Tema gelap ─────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --theme-bg:           #12150F;
+  --theme-surface:      #1A1E15;
+  --theme-surface-2:    #232819;
+  --theme-line:         #2E3326;
+  --theme-fg:           #ECE9DD;
+  --theme-muted:        #A9A798;
+  --theme-primary:      #86C694;
+  --theme-primary-fg:   #0E1A11;
+  --theme-primary-soft: #1F2E22;
+  --theme-promo:        #F08A45;
+  --theme-promo-fg:     #1B1B18;
+  --theme-promo-text:   #F29A60;
+  --theme-warning:      #F0C36A;
+  --theme-warning-soft: #2B2414;
+  --theme-danger:       #F28B82;
+  --theme-danger-soft:  #2E1A18;
+  --theme-scrim:        #000000;
+  --theme-paper:        #FFFFFF;
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem; /* Tinggi header h-14 */
+}
+
+::selection {
+  background-color: var(--theme-primary-soft);
+  color: var(--theme-fg);
+}
+
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ─── Link teks umum ─────────────────────────────────────── */
+a:not([class*="text-"]):not([class*="btn"]) {
+  text-underline-offset: 2px;
+}
+
+/* ─── Animasi & Keyframes ────────────────────────────────── */
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.anim-masuk {
+  animation: masuk var(--dur) var(--ease) backwards;
+}
+
+.anim-pop {
+  animation: pop var(--dur-cepat) var(--ease);
+}
+
+/* Transisi halus saat ganti tema via tombol */
+html.tema-ganti,
+html.tema-ganti *,
+html.tema-ganti *::before,
+html.tema-ganti *::after {
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease !important;
+}
+
+/* Klik interaktif pada tombol/kartu */
+.btn-interaktif {
+  transition: transform var(--dur-cepat) var(--ease), opacity var(--dur-cepat) var(--ease);
+}
+.btn-interaktif:active {
+  transform: scale(0.98);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Tipografi ──────────────────────────────────────────── */
+h1, .text-h1 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  h1, .text-h1 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+h2, .text-h2 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h3, .text-h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+p, .text-body {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-caption {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* Dark mode invert filter untuk tile OpenStreetMap */
+.dark .leaflet-tile-pane {
+  filter: brightness(0.65) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.75);
+}
