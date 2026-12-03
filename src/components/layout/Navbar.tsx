@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Carrot } from "lucide-react";
+import { Carrot, ShoppingBag } from "lucide-react";
 import { UserNav } from "./UserNav";
 import { ThemeToggle } from "./ThemeToggle";
 import { NavLink } from "./NavLink";
@@ -59,8 +59,16 @@ export function Navbar({ user }: NavbarProps) {
           </NavLink>
         </nav>
 
-        {/* Kanan: ThemeToggle + UserNav */}
+        {/* Kanan: ikon keranjang (mobile) + ThemeToggle + UserNav */}
         <div className="flex items-center gap-1">
+          {/* Ikon keranjang — hanya mobile, tautan ke /keranjang */}
+          <Link
+            href="/keranjang"
+            className="md:hidden btn-interaktif relative h-9 w-9 rounded-[10px] bg-surface border border-line flex items-center justify-center text-fg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label="Keranjang"
+          >
+            <ShoppingBag className="w-4 h-4" />
+          </Link>
           <ThemeToggle />
           <div className="hidden md:flex">
             <UserNav user={user} />

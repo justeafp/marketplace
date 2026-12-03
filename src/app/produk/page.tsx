@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getTodayWIB } from "@/lib/format";
 import { productFilterSchema } from "@/lib/schemas";
@@ -53,7 +53,7 @@ export default async function ProductListingPage({
 
   // Konstruksi Prisma Where Query
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const where: any = {};
+  const where: any = { active: true };
 
   if (filter.q) {
     where.name = {

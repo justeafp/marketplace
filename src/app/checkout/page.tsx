@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { getOrCreateCart } from "@/lib/cart";
 import { ambilPengaturan } from "@/lib/pengaturan";
 import { ambilKetersediaanKalender } from "@/lib/kalender";
+import { formatIsiPaket } from "@/lib/format";
 import { CheckoutView } from "@/components/checkout/CheckoutView";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 
@@ -56,12 +57,13 @@ export default async function CheckoutPage() {
       name = it.bundle.name;
       unitLabel = "Paket Hemat";
       price = it.bundle.price;
-      isi = it.bundle.items
-        .map((isiItem) => {
-          const qty = isiItem.quantity > 1 ? `${isiItem.quantity}x ` : "";
-          return `${qty}${isiItem.product?.name || "Isi paket"}`;
-        })
-        .join(", ");
+      isi = formatIsiPaket(
+        it.bundle.items.map((isiItem) => ({
+          nama: isiItem.product?.name,
+          satuan: isiItem.unitLabel,
+          quantity: isiItem.quantity,
+        }))
+      );
     }
 
     return {
@@ -111,6 +113,7 @@ export default async function CheckoutPage() {
           minSpend: settings.minSpend,
           freeShippingMin: settings.freeShippingMin,
           tokoSiap: settings.tokoLat !== null && settings.tokoLng !== null,
+          isAdmin: session.user.role === "ADMIN",
         }}
       />
     </div>

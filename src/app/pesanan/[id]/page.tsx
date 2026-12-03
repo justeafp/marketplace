@@ -5,7 +5,7 @@ import path from "path";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatRupiah } from "@/lib/format";
-import { buatLinkWa, OrderStatus } from "@/lib/order";
+import { buatLinkWa, buatLinkWaBatalOtomatis, OrderStatus } from "@/lib/order";
 import { OrderDetailClient } from "@/components/order/OrderDetailClient";
 import { ReorderButton } from "@/components/order/ReorderButton";
 import { ChevronRight } from "lucide-react";
@@ -93,6 +93,7 @@ export default async function OrderDetailPage({
 
   const waMessage = `Halo, saya sudah membayar pesanan ${order.orderNumber} sebesar ${formatRupiah(order.total)}. Berikut bukti transfernya.`;
   const waLink = buatLinkWa(waAdmin, waMessage);
+  const waAdminBatalLink = buatLinkWaBatalOtomatis(waAdmin, order.orderNumber);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 md:py-8 space-y-6">
@@ -132,6 +133,7 @@ export default async function OrderDetailPage({
           id: order.id,
           orderNumber: order.orderNumber,
           status: order.status,
+          batalOtomatis: order.batalOtomatis,
           total: order.total,
           subtotal: order.subtotal,
           discountAmount: order.discountAmount,
@@ -164,6 +166,7 @@ export default async function OrderDetailPage({
         waLink={waLink}
         namaQris={namaQris}
         hasQrisImage={hasQrisImage}
+        waAdminLink={waAdminBatalLink}
       />
     </div>
   );

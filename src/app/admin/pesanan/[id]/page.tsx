@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { formatRupiah } from "@/lib/format";
+import { formatRupiah, formatIsiPaket } from "@/lib/format";
 import { buatLinkWa } from "@/lib/order";
 import { getStatusBadge } from "@/app/pesanan/[id]/page";
 import { AdminOrderActions } from "@/components/admin/AdminOrderActions";
@@ -78,6 +78,12 @@ export default async function AdminOrderDetailPage({
             orderNumber={order.orderNumber}
             currentStatus={order.status}
             total={order.total}
+            recipientName={order.recipientName}
+            phoneNumber={order.phoneNumber}
+            paymentMarkedAt={order.paymentMarkedAt}
+            deliveryDate={order.deliveryDate}
+            deliverySlotTime={order.deliverySlotTime}
+            batalOtomatis={order.batalOtomatis}
           />
         </div>
       </Card>
@@ -110,7 +116,7 @@ export default async function AdminOrderDetailPage({
                     </span>
                     {isiPaket.length > 0 && (
                       <span className="text-caption text-muted block">
-                        Isi: {isiPaket.map((isi) => `${isi.perPaket && isi.perPaket > 1 ? `${isi.perPaket}x ` : ""}${isi.nama || "Isi paket"}`).join(", ")}
+                        Isi: {formatIsiPaket(isiPaket)}
                       </span>
                     )}
                     {it.notes && (

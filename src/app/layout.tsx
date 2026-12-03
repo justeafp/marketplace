@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { BottomNav } from "@/components/layout/BottomNav";
+import { StoreChrome } from "@/components/layout/StoreChrome";
 import { NavProgress } from "@/components/layout/NavProgress";
 import { ToasterWrapper } from "@/components/layout/ToasterWrapper";
-import { AdminNavBanner } from "@/components/admin/AdminNavBanner";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -26,6 +23,12 @@ export const metadata: Metadata = {
   title: "rensth - Sayur dan Pangan Segar dari Petani Lokal",
   description:
     "Marketplace produk segar langsung dari petani lokal. Panen segar hari ini, dikirim terjadwal ke rumah Anda.",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({
@@ -63,13 +66,11 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col bg-bg text-fg">
+      <body className="antialiased min-h-dvh flex flex-col bg-bg text-fg">
         <NavProgress />
-        <AdminNavBanner />
-        <Navbar user={session?.user} />
-        <main className="flex-1 pb-14 md:pb-0">{children}</main>
-        <Footer />
-        <BottomNav cartCount={cartCount} />
+        <StoreChrome user={session?.user} cartCount={cartCount}>
+          {children}
+        </StoreChrome>
         <ToasterWrapper />
       </body>
     </html>

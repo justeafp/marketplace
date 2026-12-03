@@ -23,6 +23,7 @@ model User {
   addresses     Address[]
   voucherUsages VoucherUsage[]
   orders        Order[]
+  riwayatStok   RiwayatStok[]
 }
 
 model SellerProfile {
@@ -32,6 +33,7 @@ model SellerProfile {
   location    String
   bio         String?
   verified    Boolean  @default(false)
+  active      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -60,16 +62,19 @@ model Product {
   imageUrl      String
   harvestedAt   DateTime
   storageInfo   String
+  kataKunciFoto String?
   isPromo       Boolean   @default(false)
   promoPercent  Int       @default(0)
+  active        Boolean   @default(true)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  category      Category      @relation(fields: [categoryId], references: [id])
-  seller        SellerProfile @relation(fields: [sellerId], references: [id])
+  category      Category         @relation(fields: [categoryId], references: [id])
+  seller        SellerProfile    @relation(fields: [sellerId], references: [id])
   variants      ProductVariant[]
   reviews       Review[]
   bundleItems   BundleItem[]
+  photos        ProductPhoto[]
 
   @@index([categoryId])
   @@index([sellerId])
@@ -90,10 +95,44 @@ model ProductVariant {
   product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
   cartItems   CartItem[]
   orderItems  OrderItem[]
+  riwayatStok RiwayatStok[]
 
   @@index([productId])
   @@index([price])
   @@index([stock])
+}
+
+model ProductPhoto {
+  id          String   @id @default(cuid())
+  productId   String
+  url         String
+  urutan      Int      @default(1) // 1..5, 1 = utama
+  sumber      String   @default("unggah") // "unggah" | "pexels"
+  kreditNama  String?
+  kreditUrl   String?
+  perluDicek  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([productId, urutan])
+}
+
+model RiwayatStok {
+  id        String   @id @default(cuid())
+  variantId String
+  sebelum   Int
+  sesudah   Int
+  alasan    String   @default("") // maks 100 karakter
+  olehId    String
+  createdAt DateTime @default(now())
+
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  oleh      User           @relation(fields: [olehId], references: [id], onDelete: Cascade)
+
+  @@index([variantId])
+  @@index([createdAt])
 }
 
 model Bundle {
@@ -299,6 +338,7 @@ model Order {
   // Batas Waktu & Penandaan Pembayaran
   expiresAt        DateTime
   paymentMarkedAt  DateTime?
+  batalOtomatis    Boolean      @default(false)
 
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt

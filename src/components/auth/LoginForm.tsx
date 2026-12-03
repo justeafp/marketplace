@@ -17,8 +17,8 @@ export function LoginForm() {
   // ?error=MissingCSRF adalah galat teknis sesaat dari proses keluar (signOut
   // lama) — diabaikan tanpa menampilkan pesan error.
   const urlError = searchParams.get("error");
-  const [email, setEmail] = React.useState("pembeli@rensth.local");
-  const [password, setPassword] = React.useState("password123");
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
   const [error, setError] = React.useState<string | null>(
     urlError && urlError !== "MissingCSRF" ? urlError : null
   );

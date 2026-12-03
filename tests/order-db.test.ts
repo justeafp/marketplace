@@ -3,6 +3,7 @@ import { PrismaClient } from "@prisma/client";
 import {
   terimaPembayaran,
   batalkanPesanan,
+  pulihkanDanTerima,
   OrderStatus,
 } from "../src/lib/order";
 import { hitungKetersediaanPaket } from "../src/lib/bundle";
@@ -204,7 +205,7 @@ describe.runIf(shouldRunDbTests)("Integrasi Database Pesanan (DATABASE_URL_TEST)
       data: {
         email: `seller_paket_${suffix}@rensth.local`,
         role: "SELLER",
-        sellerProfile: { create: { farmName: "Kebun Paket", location: "Bandung" } },
+        sellerProfile: { create: { farmName: "Kebun Paket", location: "Surabaya" } },
       },
       include: { sellerProfile: true },
     });
@@ -295,7 +296,7 @@ describe.runIf(shouldRunDbTests)("Integrasi Database Pesanan (DATABASE_URL_TEST)
       data: {
         email: `seller_harga_${suffix}@rensth.local`,
         role: "SELLER",
-        sellerProfile: { create: { farmName: "Kebun Harga", location: "Bandung" } },
+        sellerProfile: { create: { farmName: "Kebun Harga", location: "Surabaya" } },
       },
       include: { sellerProfile: true },
     });
@@ -350,7 +351,7 @@ describe.runIf(shouldRunDbTests)("Integrasi Database Pesanan (DATABASE_URL_TEST)
       data: {
         email: `seller_order_${suffix}@rensth.local`,
         role: "SELLER",
-        sellerProfile: { create: { farmName: "Kebun Order", location: "Bandung" } },
+        sellerProfile: { create: { farmName: "Kebun Order", location: "Surabaya" } },
       },
       include: { sellerProfile: true },
     });
@@ -456,7 +457,7 @@ describe.runIf(shouldRunDbTests)("Integrasi Database Pesanan (DATABASE_URL_TEST)
       data: {
         email: `seller_race_${suffix}@rensth.local`,
         role: "SELLER",
-        sellerProfile: { create: { farmName: "Kebun Race", location: "Bandung" } },
+        sellerProfile: { create: { farmName: "Kebun Race", location: "Surabaya" } },
       },
       include: { sellerProfile: true },
     });
@@ -535,5 +536,224 @@ describe.runIf(shouldRunDbTests)("Integrasi Database Pesanan (DATABASE_URL_TEST)
 
     const rows = await prisma.storeSettings.findMany({ where: { id: "toko_utama" } });
     expect(rows.length).toBe(1);
+  });
+
+  describe("pulihkanDanTerima (B5)", () => {
+    async function createTestFixtures(stockAmount = 10) {
+      const user = await prisma.user.create({
+        data: {
+          email: `buyer_b5_${Date.now()}_${Math.random()}@rensth.local`,
+          name: "Buyer B5",
+        },
+      });
+
+      const admin = await prisma.user.create({
+        data: {
+          email: `admin_b5_${Date.now()}_${Math.random()}@rensth.local`,
+          name: "Admin B5",
+          role: "ADMIN",
+        },
+      });
+
+      const cat = await prisma.category.create({
+        data: {
+          name: `Kategori B5 ${Date.now()}`,
+          slug: `kat-b5-${Date.now()}-${Math.random()}`,
+        },
+      });
+
+      const seller = await prisma.sellerProfile.create({
+        data: {
+          userId: admin.id,
+          farmName: `Petani B5 ${Date.now()}`,
+          bio: "Petani",
+          location: "Bandung",
+        },
+      });
+
+      const prod = await prisma.product.create({
+        data: {
+          name: `Produk B5 ${Date.now()}`,
+          slug: `prod-b5-${Date.now()}-${Math.random()}`,
+          description: "Deskripsi",
+          categoryId: cat.id,
+          sellerId: seller.id,
+          imageUrl: "/test.jpg",
+          harvestedAt: new Date(),
+          storageInfo: "Suhu ruang",
+        },
+      });
+
+      const variant = await prisma.productVariant.create({
+        data: {
+          productId: prod.id,
+          unit: "ikat",
+          unitWeight: 500,
+          price: 10000,
+          stock: stockAmount,
+        },
+      });
+
+      return { user, admin, variant };
+    }
+
+    it("berhasil memulihkan bila stok cukup dan batalOtomatis true", async () => {
+      const { user, admin, variant } = await createTestFixtures(5);
+
+      const order = await prisma.order.create({
+        data: {
+          orderNumber: `RNS-B5-OK-${Math.floor(1000 + Math.random() * 9000)}`,
+          userId: user.id,
+          status: OrderStatus.DIBATALKAN,
+          batalOtomatis: true,
+          subtotal: 20000,
+          total: 20000,
+          recipientName: "Test B5",
+          phoneNumber: "0812345678",
+          streetAddress: "Jalan B5",
+          deliverySlotId: "pagi",
+          deliverySlotTime: "06:00 - 09:00",
+          expiresAt: new Date(Date.now() - 3600000),
+          items: {
+            create: {
+              variantId: variant.id,
+              productName: "Bayam B5",
+              unitName: "ikat",
+              price: 10000,
+              quantity: 2,
+            },
+          },
+        },
+      });
+
+      const res = await pulihkanDanTerima(order.id, admin.id);
+      expect(res.success).toBe(true);
+
+      const updatedOrder = await prisma.order.findUnique({
+        where: { id: order.id },
+      });
+      expect(updatedOrder?.status).toBe(OrderStatus.DIPROSES);
+
+      const updatedVariant = await prisma.productVariant.findUnique({
+        where: { id: variant.id },
+      });
+      expect(updatedVariant?.stock).toBe(3); // 5 - 2
+    });
+
+    it("gagal tanpa perubahan status bila stok kurang", async () => {
+      const { user, admin, variant } = await createTestFixtures(1); // stok 1, butuh 3
+
+      const order = await prisma.order.create({
+        data: {
+          orderNumber: `RNS-B5-FAIL-${Math.floor(1000 + Math.random() * 9000)}`,
+          userId: user.id,
+          status: OrderStatus.DIBATALKAN,
+          batalOtomatis: true,
+          subtotal: 30000,
+          total: 30000,
+          recipientName: "Test B5",
+          phoneNumber: "0812345678",
+          streetAddress: "Jalan B5",
+          deliverySlotId: "pagi",
+          deliverySlotTime: "06:00 - 09:00",
+          expiresAt: new Date(Date.now() - 3600000),
+          items: {
+            create: {
+              variantId: variant.id,
+              productName: "Kangkung B5",
+              unitName: "ikat",
+              price: 10000,
+              quantity: 3,
+            },
+          },
+        },
+      });
+
+      const res = await pulihkanDanTerima(order.id, admin.id);
+      expect(res.success).toBe(false);
+      expect(res.message).toContain("Stok Kangkung B5 tinggal 1, pesanan tidak bisa dipulihkan");
+
+      // Pastikan status tetap DIBATALKAN dan stok tetap 1
+      const checkOrder = await prisma.order.findUnique({ where: { id: order.id } });
+      expect(checkOrder?.status).toBe(OrderStatus.DIBATALKAN);
+
+      const checkVariant = await prisma.productVariant.findUnique({ where: { id: variant.id } });
+      expect(checkVariant?.stock).toBe(1);
+    });
+
+    it("ditolak bila dibatalkan manual (batalOtomatis false)", async () => {
+      const { user, admin, variant } = await createTestFixtures(10);
+
+      const order = await prisma.order.create({
+        data: {
+          orderNumber: `RNS-B5-MANUAL-${Math.floor(1000 + Math.random() * 9000)}`,
+          userId: user.id,
+          status: OrderStatus.DIBATALKAN,
+          batalOtomatis: false, // Dibatalkan manual
+          subtotal: 10000,
+          total: 10000,
+          recipientName: "Test B5",
+          phoneNumber: "0812345678",
+          streetAddress: "Jalan B5",
+          deliverySlotId: "pagi",
+          deliverySlotTime: "06:00 - 09:00",
+          expiresAt: new Date(Date.now() - 3600000),
+          items: {
+            create: {
+              variantId: variant.id,
+              productName: "Sawi B5",
+              unitName: "ikat",
+              price: 10000,
+              quantity: 1,
+            },
+          },
+        },
+      });
+
+      const res = await pulihkanDanTerima(order.id, admin.id);
+      expect(res.success).toBe(false);
+      expect(res.message).toBe("Pesanan ini tidak dapat dipulihkan.");
+    });
+
+    it("dua kali panggil bersamaan hanya sekali berhasil", async () => {
+      const { user, admin, variant } = await createTestFixtures(5);
+
+      const order = await prisma.order.create({
+        data: {
+          orderNumber: `RNS-B5-RACE-${Math.floor(1000 + Math.random() * 9000)}`,
+          userId: user.id,
+          status: OrderStatus.DIBATALKAN,
+          batalOtomatis: true,
+          subtotal: 10000,
+          total: 10000,
+          recipientName: "Test B5",
+          phoneNumber: "0812345678",
+          streetAddress: "Jalan B5",
+          deliverySlotId: "pagi",
+          deliverySlotTime: "06:00 - 09:00",
+          expiresAt: new Date(Date.now() - 3600000),
+          items: {
+            create: {
+              variantId: variant.id,
+              productName: "Wortel B5",
+              unitName: "ikat",
+              price: 10000,
+              quantity: 1,
+            },
+          },
+        },
+      });
+
+      const [res1, res2] = await Promise.all([
+        pulihkanDanTerima(order.id, admin.id),
+        pulihkanDanTerima(order.id, admin.id),
+      ]);
+
+      const successCount = [res1, res2].filter((r) => r.success).length;
+      expect(successCount).toBe(1);
+
+      const checkVariant = await prisma.productVariant.findUnique({ where: { id: variant.id } });
+      expect(checkVariant?.stock).toBe(4); // Hanya terkurangi 1 kali
+    });
   });
 });

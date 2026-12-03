@@ -31,3 +31,21 @@ export function getTodayWIB(): { start: Date; end: Date } {
   const end = new Date(`${parts}T23:59:59.999+07:00`);
   return { start, end };
 }
+
+/** Nama isi paket: nama asli + satuan, paling banyak 3, sisanya "+N lainnya". */
+export function formatIsiPaket(
+  isi: Array<{ nama?: string; satuan?: string; quantity?: number; perPaket?: number }>
+): string {
+  const nama = isi.map((it) => {
+    const n = it.nama?.trim() || "Isi paket";
+    const s = it.satuan?.trim() || "";
+    const q = it.perPaket ?? it.quantity ?? 1;
+    const awalan = q > 1 ? `${q}x ` : "";
+    return `${awalan}${n}${s ? ` ${s}` : ""}`;
+  });
+  if (nama.length === 0) return "";
+  const tampil = nama.slice(0, 3).join(", ");
+  const sisa = nama.length - 3;
+  return sisa > 0 ? `${tampil} +${sisa} lainnya` : tampil;
+}
+

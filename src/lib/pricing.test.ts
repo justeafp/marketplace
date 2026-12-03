@@ -60,6 +60,16 @@ describe("hitungTotal", () => {
     freeShippingMin: 100000,
   };
 
+  it("memberi kode alasan bila titik toko/alamat/jarak tidak siap", () => {
+    const items = [{ price: 50000, quantity: 1 }];
+    expect(hitungTotal({ items, shipping: { ...shipping, tokoSiap: false } }).reason?.code)
+      .toBe("TOKO_BELUM_DIATUR");
+    expect(hitungTotal({ items, shipping: { ...shipping, alamatBertitik: false } }).reason?.code)
+      .toBe("ALAMAT_TANPA_TITIK");
+    expect(hitungTotal({ items, shipping: { ...shipping, dalamJangkauan: false } }).reason?.code)
+      .toBe("DI_LUAR_JANGKAUAN");
+  });
+
   it("menghitung subtotal dan ongkir standar", () => {
     const items = [
       { price: 15000, quantity: 2 }, // 30.000

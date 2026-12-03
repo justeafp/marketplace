@@ -1,0 +1,33 @@
+cd src
+rm -r src
+cd ..
+rm -r tests/tests
+rm -r docs/docs
+rm -r scripts/scripts
+rm -r public/public
+rm -r prisma/prisma
+cd prisma
+rm test-fix-paket.db
+cd ../scripts
+rm batch-1.txt
+rm batch-2.txt
+rm batch-3.txt
+rm batch-4.txt
+rm batch-5.txt
+rm batch-6.txt
+rm batch-7.txt
+rm batch-8.txt
+rm batch-9.txt
+rm batch-10.txt
+rm batch-11.txt
+rm batch-12.txt
+rm batch-13.txt
+cd ..
+pwd
+ls
+ls src
+ls tests
+ls docs
+ls scripts
+ls prisma
+bye

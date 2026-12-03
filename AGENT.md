@@ -1,6 +1,11 @@
-# Proyek sekul (Next.js 16 + Prisma)
-- Hasil ekstrak arsip.zip ada di root. Entry: start.sh (bash ./start.sh).
-- start.sh: npm install (hanya bila node_modules belum ada), npx prisma generate, build (hanya bila .next/BUILD_ID belum ada), lalu npm start.
-- Startup command panel: bash ./start.sh. Jangan pakai default panel (npm install tiap start).
-- Port app: 10557 (panel). Cek .env: PORT harus sama dengan port panel.
-- node_modules sudah terpasang (npm install --legacy-peer-deps). Perlu npx prisma generate setelah install.
+# Proyek sekul (Next.js 16 + Prisma 6 + SQLite)
+- Sumber: sekul.rar (ekstrak ke root). Entry: start.sh (startup command panel: bash ./start.sh).
+- start.sh: npm install hanya bila node_modules belum ada; npx prisma generate; build hanya bila .next/BUILD_ID belum ada; lalu npm start.
+- start.sh dan file dari arsip Windows harus LF (bukan CRLF), kalau tidak bash gagal.
+- Port: 10557 (panel), PORT di .env terisi. App listen 0.0.0.0.
+- Build butuh NODE_OPTIONS=--max-old-space-size=2048 dan experimental.cpus: 4 di next.config.ts (kalau tidak, worker thread habis / SIGABRT). tsconfig.json mengecualikan tests/tests (salinan lama).
+- Jika .next dari lingkungan lain dipakai, Prisma gagal load: hapus .next lalu build ulang.
+- .kiospanel-uploads dibuat root; sudah di-chmod 777 rekursif agar build bisa membacanya.
+- prisma/dev.db milik panel, jangan ditimpa dengan dari arsip. Backup sebelum db push: prisma/dev.db.sebelum-update. Schema sudah disinkron (db push).
+- .env tidak bisa dibaca/diubah lewat run_command. Pakai get_env/set_env. DATABASE_URL tidak ada di .env (schema pakai file:./dev.db).
+- Warning EBADENGINE (vitest butuh Node 22) dan deprecated diabaikan.

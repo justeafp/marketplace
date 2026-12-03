@@ -34,13 +34,13 @@ async function main() {
 
   // 2. Petani / Penjual Lokal (10 Petani)
   const sellersData = [
-    { name: "Pak Supardi", email: "supardi.tani@rensth.local", farmName: "Kebun Berkah Lembang", location: "Lembang, Bandung Barat" },
-    { name: "Bu Nurhayati", email: "nurhayati.kebun@rensth.local", farmName: "Kelompok Tani Subur Ciwidey", location: "Ciwidey, Bandung" },
+    { name: "Pak Supardi", email: "supardi.tani@rensth.local", farmName: "Kebun Berkah Surabaya", location: "Surabaya, Jawa Timur" },
+    { name: "Bu Nurhayati", email: "nurhayati.kebun@rensth.local", farmName: "Kelompok Tani Subur Surabaya", location: "Surabaya, Jawa Timur" },
     { name: "Kang Asep", email: "asep.hidroponik@rensth.local", farmName: "Kebun Hijau Cisarua", location: "Cisarua, Bogor" },
     { name: "Pak Wayan", email: "wayan.kebun@rensth.local", farmName: "Tani Sejahtera Cipanas", location: "Cipanas, Cianjur" },
     { name: "Ibu Sri Rahayu", email: "sri.rahayu@rensth.local", farmName: "Bumi Makmur Sukabumi", location: "Cisaat, Sukabumi" },
     { name: "Pak Joko Susilo", email: "joko.susilo@rensth.local", farmName: "Tani Mandiri Boyolali", location: "Selo, Boyolali" },
-    { name: "Kang Dedi Mulyadi", email: "dedi.kebun@rensth.local", farmName: "Kebun Parahyangan", location: "Pangalengan, Bandung" },
+    { name: "Kang Dedi Mulyadi", email: "dedi.kebun@rensth.local", farmName: "Kebun Parahyangan", location: "Surabaya, Jawa Timur" },
     { name: "Bu Dewi Sartika", email: "dewi.kebun@rensth.local", farmName: "Agro Lestari Batu", location: "Bumiaji, Kota Batu" },
     { name: "Pak Hendra Wijaya", email: "hendra.buah@rensth.local", farmName: "Kebun Buah Malang", location: "Poncokusumo, Malang" },
     { name: "Pak Rudi Hartono", email: "rudi.rempah@rensth.local", farmName: "Sentra Rempah Kulon Progo", location: "Samigaluh, Kulon Progo" },
@@ -102,7 +102,7 @@ async function main() {
       sellerIdx: 0,
       harvestedAt: todayWIB,
       storageInfo: "Simpan di kulkas terbungkus kertas atau wadah kedap, tahan 2-3 hari.",
-      description: "Bayam hijau petik pagi langsung dari kebun Lembang, bebas layu dan akar bersih.",
+      description: "Bayam hijau petik pagi langsung dari kebun di sekitar Surabaya, bebas layu dan akar bersih.",
       variants: [
         { unit: "ikat", unitWeight: 250, price: 4500, stock: 45, isDefault: true },
         { unit: "pack", unitWeight: 500, price: 8500, stock: 20 },
@@ -253,8 +253,8 @@ async function main() {
       ],
     },
     {
-      name: "Tomat Mawar Lembang",
-      slug: "tomat-mawar-lembang",
+      name: "Tomat Mawar Surabaya",
+      slug: "tomat-mawar-surabaya",
       catSlug: "sayur-buah-umbi",
       sellerIdx: 0,
       harvestedAt: todayWIB,
@@ -647,8 +647,8 @@ async function main() {
       ],
     },
     {
-      name: "Tahu Kuning Bandung Asli",
-      slug: "tahu-kuning-bandung-asli",
+      name: "Tahu Kuning Surabaya Asli",
+      slug: "tahu-kuning-surabaya-asli",
       catSlug: "tahu-tempe-olahan",
       sellerIdx: 0,
       harvestedAt: todayWIB,
@@ -919,7 +919,7 @@ async function main() {
   const kangkung = createdProducts.find((p) => p.slug === "kangkung-akar");
   const cabaiRawit = createdProducts.find((p) => p.slug === "cabai-rawit-merah-domba");
   const bawangMerah = createdProducts.find((p) => p.slug === "bawang-merah-brebes");
-  const tomat = createdProducts.find((p) => p.slug === "tomat-mawar-lembang");
+  const tomat = createdProducts.find((p) => p.slug === "tomat-mawar-surabaya");
   const kentang = createdProducts.find((p) => p.slug === "kentang-dieng-super");
   const kembangKol = createdProducts.find((p) => p.slug === "kembang-kol-segar");
   const pisang = createdProducts.find((p) => p.slug === "pisang-cavendish-lokal");

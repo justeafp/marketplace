@@ -62,6 +62,7 @@ interface StoreInfo {
   minSpend: number;
   freeShippingMin: number;
   tokoSiap: boolean;
+  isAdmin?: boolean;
 }
 
 interface CheckoutViewProps {
@@ -526,6 +527,9 @@ export function CheckoutView({
             <div className="p-3 bg-warning-soft border border-warning/20 rounded-[10px] text-caption text-warning flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
               <span>Ongkir belum bisa dihitung. Hubungi admin.</span>
+              {storeInfo.isAdmin && (
+                <a href="/admin/pengiriman" className="underline">Atur titik toko</a>
+              )}
             </div>
           ) : (
             <Button

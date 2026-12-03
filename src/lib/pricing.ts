@@ -9,6 +9,10 @@ export interface HitungTotalInput {
     baseFee: number; // ongkir yang dihitung dari hitungOngkir(jarakTempuhKm)
     minSpend: number; // minimal belanja toko
     freeShippingMin: number; // ambang gratis ongkir toko
+    // Opsional: dipakai UI/action untuk memberi alasan yang jelas.
+    tokoSiap?: boolean; // titik toko sudah diatur admin
+    alamatBertitik?: boolean; // alamat pembeli punya koordinat
+    dalamJangkauan?: boolean; // jarak masih dalam batas toko
   };
   voucher?: {
     discountType: "PERCENT" | "FIXED" | string;
@@ -16,6 +20,16 @@ export interface HitungTotalInput {
     maxDiscount: number | null;
     minSpend: number;
   } | null;
+}
+
+export type AlasanOngkir =
+  | "TOKO_BELUM_DIATUR"
+  | "ALAMAT_TANPA_TITIK"
+  | "DI_LUAR_JANGKAUAN";
+
+export interface HitungTotalReason {
+  code: AlasanOngkir | null;
+  message: string | null;
 }
 
 export interface HitungTotalResult {
@@ -27,6 +41,7 @@ export interface HitungTotalResult {
   minSpendShortfall: number;
   isFreeShipping: boolean;
   freeShippingShortfall: number;
+  reason: HitungTotalReason | null;
 }
 
 /**
@@ -46,7 +61,18 @@ export function hitungTotal({
     return acc + qty * prc;
   }, 0);
 
-  // 2. Cek kelayakan minimal belanja toko
+  // 2. Alasan pengetahuan (opsional dari caller yang sudah memvalidasi
+  //    koordinat & jarak di server). Kosong = tidak ada alasan tambahan.
+  const reasonCode: AlasanOngkir | null =
+    shipping.tokoSiap === false
+      ? "TOKO_BELUM_DIATUR"
+      : shipping.alamatBertitik === false
+        ? "ALAMAT_TANPA_TITIK"
+        : shipping.dalamJangkauan === false
+          ? "DI_LUAR_JANGKAUAN"
+          : null;
+
+  // 3. Cek kelayakan minimal belanja toko
   const isEligibleForOrder = subtotal >= shipping.minSpend;
   const minSpendShortfall = Math.max(0, shipping.minSpend - subtotal);
 
@@ -84,5 +110,14 @@ export function hitungTotal({
     minSpendShortfall,
     isFreeShipping,
     freeShippingShortfall,
+    reason: reasonCode
+      ? { code: reasonCode, message: REASON_MESSAGES[reasonCode] }
+      : null,
   };
 }
+
+const REASON_MESSAGES: Record<AlasanOngkir, string> = {
+  TOKO_BELUM_DIATUR: "Ongkir belum bisa dihitung. Hubungi admin untuk mengatur titik toko.",
+  ALAMAT_TANPA_TITIK: "Alamat ini belum punya titik di peta.",
+  DI_LUAR_JANGKAUAN: "Titik ini di luar jangkauan pengiriman toko.",
+};

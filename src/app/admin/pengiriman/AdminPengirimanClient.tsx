@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { formatRupiah } from "@/lib/format";
 import { notify } from "@/lib/notify";
 import { Card } from "@/components/ui/Card";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Button } from "@/components/ui/Button";
 import {
   simpanPengaturanToko,
@@ -141,10 +142,10 @@ export function AdminPengirimanClient({
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 space-y-8">
-      <div>
-        <h1 className="text-h1 text-fg">Pengaturan Pengiriman</h1>
-        <p className="text-body text-muted mt-1">Kelola tarif, jangkauan, jadwal, dan titik toko.</p>
-      </div>
+      <AdminPageHeader
+        judul="Pengaturan Pengiriman"
+        deskripsi="Kelola tarif, jangkauan, jadwal, dan titik toko."
+      />
 
       {/* Banner jika titik toko belum diatur */}
       {!tokoSudahDiatur && (

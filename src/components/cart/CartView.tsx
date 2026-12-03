@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { formatRupiah } from "@/lib/format";
+import { formatRupiah, formatIsiPaket } from "@/lib/format";
 import { Card } from "@/components/ui/Card";
 import { Trash2, Plus, Minus, ArrowRight, MessageSquare } from "lucide-react";
 import {
@@ -42,6 +42,7 @@ interface CartItemData {
     isAvailable: boolean;
     items?: Array<{
       quantity: number;
+      unitLabel?: string;
       product?: { name: string };
     }>;
   } | null;
@@ -138,12 +139,13 @@ export function CartView({ items }: { items: CartItemData[] }) {
             const isVariant = Boolean(it.variant);
             const isBundle = Boolean(it.bundle);
   const bundleIsi = isBundle
-    ? (it.bundle?.items || [])
-        .map((isi) => {
-          const qty = isi.quantity > 1 ? `${isi.quantity}x ` : "";
-          return `${qty}${isi.product?.name || "Isi paket"}`;
-        })
-        .join(", ")
+    ? formatIsiPaket(
+        (it.bundle?.items || []).map((isi) => ({
+          nama: isi.product?.name,
+          satuan: isi.unitLabel,
+          quantity: isi.quantity,
+        }))
+      )
     : "";
   const title = it.variant ? it.variant.product.name : it.bundle?.name || "Item";
             const imageUrl = it.variant ? it.variant.product.imageUrl : it.bundle?.imageUrl || "/images/placeholders/default.svg";

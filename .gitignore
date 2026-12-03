@@ -42,3 +42,6 @@ next-env.d.ts
 
 # netlify
 .netlify
+
+# uploads foto admin
+/uploads

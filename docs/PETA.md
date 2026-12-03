@@ -16,11 +16,12 @@
 - Fix paket: Selesai (fix paket: keranjang, checkout, pesanan, stok isi, snapshot pembatalan, kontras tombol).
 - Fix pengaturan toko: Selesai (ambilPengaturan idempoten via upsert, bebas race condition, test DB pemanggilan bersamaan).
 - Fix form dan batas: Selesai (PetaLokasi tanpa form bersarang, batas lokasi 20/menit tanpa hitungan cache, keluar via server action).
+- B5: Selesai (Konfirmasi QRIS, dialog terima mutasi, aksi WA notif terima, minta bukti ulang, pulihkan dan terima pesanan batal otomatis).
 
 ## c. Tugas ke Berkas
 | Nama Tugas | Berkas | Fungsi | Dipakai Oleh |
 | --- | --- | --- | --- |
-| hitungTotal | `src/lib/pricing.ts` | Kalkulasi subtotal, diskon voucher, dan ongkir | `src/components/checkout/CheckoutView.tsx`, `src/app/actions/order.ts` |
+| hitungTotal | `src/lib/pricing.ts` | Kalkulasi subtotal, diskon, ongkir, dan kode alasan ongkir | `src/components/checkout/CheckoutView.tsx`, `src/app/actions/order.ts` |
 | Pembuatan Pesanan | `src/app/actions/order.ts` | Aksi server transaksi buat pesanan & kurangi stok | `src/components/checkout/CheckoutView.tsx` |
 | ubahStatusPesanan | `src/lib/order.ts` | Transisi status bersyarat dan pencatatan riwayat | `src/lib/order.ts`, `src/app/actions/order.ts` |
 | batalkanPesanan | `src/lib/order.ts` | Batalkan pesanan, kembalikan stok & kuota voucher | `src/lib/order.ts`, `src/app/actions/order.ts` |
@@ -38,7 +39,7 @@
 
 ## d. Komponen Bersama
 - `src/components/layout/Navbar.tsx`: Header aplikasi, sticky solid bg-bg border-line, NavLink, ThemeToggle, UserNav.
-- `src/components/layout/BottomNav.tsx`: Navigasi bawah mobile dengan badge jumlah keranjang.
+- `src/components/layout/BottomNav.tsx`: Navigasi bawah mobile: Beranda, Katalog, Paket, Keranjang (badge), Akun (sheet dengan UserNav isMobile).
 - `src/components/layout/NavLink.tsx`: Client link yang mendeteksi pathname aktif secara dinamis.
 - `src/components/layout/ThemeToggle.tsx`: Tombol pengalih tema terang/gelap dengan kelas transisi tema-ganti.
 - `src/components/layout/ToasterWrapper.tsx`: Wrapper client component untuk Toaster sonner.
@@ -88,7 +89,7 @@
 ## j. Jebakan
 - Waktu disimpan dalam UTC di database, namun harus diformat dalam WIB (Asia/Jakarta) pada tampilan UI.
 - Parameter dinamis Next.js 16 (`params`, `searchParams`, `cookies()`, `headers()`) wajib di-`await`.
-- Database saat ini menggunakan SQLite lokal (`prisma/dev.db`) dan akan dimigrasikan ke PostgreSQL/MySQL di masa mendatang; hindari fitur spesifik engine seperti `$queryRaw` atau `mode: "insensitive"`.
+- Database proyek ini SQLite lokal (`prisma/dev.db`); hindari fitur spesifik engine seperti `$queryRaw` atau `mode: "insensitive"`.
 - Error `EADDRINUSE` menandakan port 3000 sedang digunakan oleh instance Node.js lain di latar belakang.
 
 Rute, model, env, dan export per file ada di docs/PETA-OTOMATIS.md. Jangan disalin ke sini.

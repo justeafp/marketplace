@@ -13,6 +13,7 @@ import {
   OrderStatus,
   ubahStatusPesanan,
   batalkanPesanan as batalkanPesananFn,
+  pulihkanDanTerima,
   buatLinkWa,
 } from "@/lib/order";
 import { revalidatePath } from "next/cache";
@@ -123,13 +124,21 @@ export async function createOrderAction(input: {
       baseFee: hasilJarak.ongkir,
       minSpend: settings.minSpend,
       freeShippingMin: settings.freeShippingMin,
+      tokoSiap: settings.tokoLat !== null && settings.tokoLng !== null,
+      alamatBertitik: true,
+      dalamJangkauan: hasilJarak.km <= settings.maxDistanceKm,
     },
     voucher: voucherData,
   });
 
+  if (pricing.reason) {
+    return { success: false, code: pricing.reason.code, message: pricing.reason.message };
+  }
+
   if (!pricing.isEligibleForOrder) {
     return {
       success: false,
+      code: "MIN_BELANJA",
       message: `Minimal belanja adalah Rp${settings.minSpend.toLocaleString("id-ID")}. Kurang Rp${pricing.minSpendShortfall.toLocaleString("id-ID")}.`,
     };
   }
@@ -158,11 +167,13 @@ export async function createOrderAction(input: {
   // 6b. Ketersediaan paket dihitung server-side (stok dari isi, bukan stok paket)
   const bundleAvailMap = new Map<string, BundleAvailability | null>();
   for (const it of cart.items) {
+    if (it.variantId && it.variant?.product && !it.variant.product.active) {
+      return { success: false, message: `${it.variant.product.name} sudah tidak dijual.` };
+    }
     if (it.bundleId && !bundleAvailMap.has(it.bundleId)) {
       bundleAvailMap.set(it.bundleId, await hitungKetersediaanPaket(it.bundleId));
     }
   }
-
   // 7. Eksekusi transaksi pembuatan pesanan & pengurangan stok
   try {
     const newOrder = await prisma.$transaction(async (tx) => {
@@ -437,6 +448,17 @@ export async function batalkanOlehPelangganAction(
   return { success: true };
 }
 
+const updateOrderStatusAdminSchema = z.object({
+  orderId: z.string().min(1, "ID pesanan wajib diisi"),
+  dariStatus: z.string().min(1, "Status awal wajib diisi"),
+  keStatus: z.string().min(1, "Status tujuan wajib diisi"),
+  catatan: z.string().max(200, "Catatan maksimal 200 karakter").optional(),
+});
+
+const pulihkanPesananAdminSchema = z.object({
+  orderId: z.string().min(1, "ID pesanan wajib diisi"),
+});
+
 /**
  * Aksi Admin: Mengubah status pesanan
  */
@@ -446,6 +468,14 @@ export async function updateOrderStatusAdminAction(input: {
   keStatus: string;
   catatan?: string;
 }) {
+  const parsed = updateOrderStatusAdminSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: parsed.error.issues[0]?.message || "Input tidak valid.",
+    };
+  }
+
   const session = await auth();
   const userId = session?.user?.id;
   if (!session?.user || !userId || session.user.role !== "ADMIN") {
@@ -487,6 +517,37 @@ export async function updateOrderStatusAdminAction(input: {
   revalidatePath(`/pesanan/${input.orderId}`);
   revalidatePath("/pesanan");
   return { success: true };
+}
+
+/**
+ * Aksi Admin: Pulihkan pesanan yang dibatalkan otomatis dan terima pembayaran
+ */
+export async function pulihkanDanTerimaPesananAdminAction(input: {
+  orderId: string;
+}) {
+  const parsed = pulihkanPesananAdminSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: parsed.error.issues[0]?.message || "Input tidak valid.",
+    };
+  }
+
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!session?.user || !userId || session.user.role !== "ADMIN") {
+    return { success: false, message: "Akses ditolak. Hanya untuk administrator." };
+  }
+
+  const result = await pulihkanDanTerima(input.orderId, userId);
+  if (result.success) {
+    revalidatePath(`/admin/pesanan/${input.orderId}`);
+    revalidatePath("/admin/pesanan");
+    revalidatePath(`/pesanan/${input.orderId}`);
+    revalidatePath("/pesanan");
+  }
+
+  return result;
 }
 
 /**

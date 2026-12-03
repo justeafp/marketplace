@@ -43,24 +43,14 @@ export function UserNav({ user, isMobile = false, onItemClick }: UserNavProps) {
             </Link>
 
             {isAdmin && (
-              <>
-                <Link
-                  href="/admin/pesanan"
-                  onClick={onItemClick}
-                  className="btn-interaktif h-10 px-3 rounded-[10px] text-body font-medium text-primary hover:bg-primary-soft flex items-center gap-2"
-                >
-                  <Shield className="w-4 h-4" />
-                  <span>Admin Pesanan</span>
-                </Link>
-                <Link
-                  href="/admin/pengiriman"
-                  onClick={onItemClick}
-                  className="btn-interaktif h-10 px-3 rounded-[10px] text-body font-medium text-primary hover:bg-primary-soft flex items-center gap-2"
-                >
-                  <Shield className="w-4 h-4" />
-                  <span>Pengaturan Pengiriman</span>
-                </Link>
-              </>
+              <Link
+                href="/admin"
+                onClick={onItemClick}
+                className="btn-interaktif h-10 px-3 rounded-[10px] text-body font-medium text-primary hover:bg-primary-soft flex items-center gap-2"
+              >
+                <Shield className="w-4 h-4" />
+                <span>Panel Admin</span>
+              </Link>
             )}
           </div>
 
@@ -96,21 +86,13 @@ export function UserNav({ user, isMobile = false, onItemClick }: UserNavProps) {
         </Link>
 
         {isAdmin && (
-          <div className="flex items-center gap-1">
-            <Link
-              href="/admin/pesanan"
-              className="btn-interaktif h-9 px-2.5 rounded-[10px] text-caption font-semibold text-primary bg-primary-soft hover:bg-primary-soft/80 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Pesanan</span>
-            </Link>
-            <Link
-              href="/admin/pengiriman"
-              className="btn-interaktif h-9 px-2.5 rounded-[10px] text-caption font-semibold text-primary bg-primary-soft hover:bg-primary-soft/80 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span>Pengiriman</span>
-            </Link>
-          </div>
+          <Link
+            href="/admin"
+            className="btn-interaktif h-9 px-2.5 rounded-[10px] text-caption font-semibold text-primary bg-primary-soft hover:bg-primary-soft/80 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <Shield className="w-3.5 h-3.5" />
+            <span>Panel Admin</span>
+          </Link>
         )}
 
         <div className="flex items-center gap-1.5 text-caption font-semibold text-fg px-1">

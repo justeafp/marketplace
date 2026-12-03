@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+﻿import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -41,7 +41,7 @@ export default async function ProductDetailPage({
     },
   });
 
-  if (!product) {
+  if (!product || !product.active) {
     notFound();
   }
 

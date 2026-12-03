@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { formatRupiah } from "@/lib/format";
+import { formatRupiah, formatIsiPaket } from "@/lib/format";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { notify } from "@/lib/notify";
@@ -23,6 +23,7 @@ interface OrderDetailClientProps {
     id: string;
     orderNumber: string;
     status: string;
+    batalOtomatis?: boolean;
     total: number;
     subtotal: number;
     discountAmount: number;
@@ -138,6 +139,34 @@ export function OrderDetailClient({
 
   return (
     <div className="space-y-6">
+      {/* ── BANNER PEMBATALAN OTOMATIS (B5.g) ── */}
+      {currentStatus === "DIBATALKAN" && order.batalOtomatis && (
+        <Card className="p-5 border-danger/30 bg-danger-soft/20 space-y-3 anim-masuk">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-danger shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <h3 className="text-body font-bold text-danger">Pesanan Dibatalkan Otomatis</h3>
+              <p className="text-caption text-fg">
+                Pesanan dibatalkan karena melewati batas waktu bayar. Sudah transfer? Hubungi admin lewat WhatsApp.
+              </p>
+            </div>
+          </div>
+          {waAdminLink && (
+            <div className="pt-1">
+              <a
+                href={waAdminLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-interaktif inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-fg text-caption font-semibold"
+              >
+                <span>Hubungi Admin via WhatsApp</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
+        </Card>
+      )}
+
       {/* ── BAGIAN PEMBAYARAN QRIS (Hanya jika MENUNGGU_PEMBAYARAN) ── */}
       {isMenungguBayar && (
         <Card className="p-6 space-y-6 border-line">
@@ -402,7 +431,7 @@ export function OrderDetailClient({
                     </span>
                     {isiPaket.length > 0 && (
                       <span className="text-caption text-muted block">
-                        Isi: {isiPaket.map((isi) => `${isi.perPaket && isi.perPaket > 1 ? `${isi.perPaket}x ` : ""}${isi.nama || "Isi paket"}`).join(", ")}
+                        Isi: {formatIsiPaket(isiPaket)}
                       </span>
                     )}
                     {it.notes && (

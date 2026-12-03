@@ -40,8 +40,12 @@ export async function addToCartAction(input: {
   if (input.variantId) {
     const variant = await prisma.productVariant.findUnique({
       where: { id: input.variantId },
+      include: { product: true },
     });
-    if (!variant || variant.stock <= 0) {
+    if (!variant || !variant.product || !variant.product.active) {
+      return { success: false, message: `${variant?.product?.name || "Produk"} sudah tidak dijual.` };
+    }
+    if (variant.stock <= 0) {
       return { success: false, message: "Stok produk tidak tersedia." };
     }
 

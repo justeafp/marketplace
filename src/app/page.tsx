@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { getTodayWIB } from "@/lib/format";
@@ -22,7 +22,7 @@ export default async function HomePage() {
 
   // 2. Panen Hari Ini
   const todayHarvestProducts = await prisma.product.findMany({
-    where: { harvestedAt: { gte: todayStart, lte: todayEnd } },
+    where: { active: true, harvestedAt: { gte: todayStart, lte: todayEnd } },
     take: 8,
     include: {
       seller: true,
@@ -33,7 +33,7 @@ export default async function HomePage() {
 
   // 3. Produk Promo
   const promoProducts = await prisma.product.findMany({
-    where: { isPromo: true },
+    where: { active: true, isPromo: true },
     take: 4,
     include: {
       seller: true,

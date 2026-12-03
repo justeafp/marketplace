@@ -4,6 +4,7 @@
 | URL | Tipe | Loading Skeleton |
 | --- | --- | --- |
 | `/` | Halaman | Ada loading.tsx |
+| `/admin` | Halaman | Ada loading.tsx |
 | `/admin/pengiriman` | Halaman | Ada loading.tsx |
 | `/admin/pesanan` | Halaman | Ada loading.tsx |
 | `/admin/pesanan/[id]` | Halaman | Ada loading.tsx |
@@ -315,7 +316,8 @@
 | `NOMINATIM_URL` | `"https://nominatim.openstreetmap.org"` | Nominatim OSM API URL (opsional, default: https://nominatim.openstreetmap.org) |
 | `TOKO_ALAMAT` | `` | Alamat Toko Utama (rahasia, jangan di-commit) |
 | `PEXELS_API_KEY` | `` | Pexels API Key untuk pencarian foto otomatis (opsional) |
-| `DATABASE_URL_TEST` | `` | Database terpisah untuk pengujian integrasi database otomatis (opsional) |
+| `DATABASE_URL` | `"file:./dev.db"` | Database SQLite lokal (file, bukan server database) |
+| `DATABASE_URL_TEST` | `"file:./test.db"` | - |
 
 ## 4. Perintah Package.json
 | Script | Perintah |
@@ -334,8 +336,12 @@
 ## 5. Export per Berkas (src/lib & src/components)
 | Berkas | Export |
 | --- | --- |
+| `src/components/admin/AdminCard.tsx` | `AdminCard`, `AdminEmpty` |
 | `src/components/admin/AdminNavBanner.tsx` | - |
 | `src/components/admin/AdminOrderActions.tsx` | `AdminOrderActions` |
+| `src/components/admin/AdminPageHeader.tsx` | `AdminPageHeader` |
+| `src/components/admin/AdminSidebar.tsx` | `AdminSidebar`, `AdminSidebarProps` |
+| `src/components/admin/AdminTable.tsx` | `AdminStatusBadge`, `AdminTable` |
 | `src/components/admin/CopyKoordinatButton.tsx` | `CopyKoordinatButton` |
 | `src/components/auth/LoginForm.tsx` | `LoginForm` |
 | `src/components/auth/RegisterForm.tsx` | `RegisterForm` |
@@ -356,6 +362,7 @@
 | `src/components/layout/Navbar.tsx` | `Navbar` |
 | `src/components/layout/NavLink.tsx` | `NavLink`, `NavLinkProps`, `isNavActive` |
 | `src/components/layout/NavProgress.tsx` | `NavProgress` |
+| `src/components/layout/StoreChrome.tsx` | `StoreChrome` |
 | `src/components/layout/ThemeToggle.tsx` | `ThemeToggle` |
 | `src/components/layout/ToasterWrapper.tsx` | `ToasterWrapper` |
 | `src/components/layout/UserNav.tsx` | `UserNav` |
@@ -367,10 +374,11 @@
 | `src/components/ui/Card.tsx` | `Card`, `CardProps` |
 | `src/components/ui/ProductImage.tsx` | `ProductImage` |
 | `src/components/ui/Skeleton.tsx` | `Skeleton`, `SkeletonProps` |
+| `src/lib/admin-nav.ts` | `AdminNavGroup`, `AdminNavItem`, `adminNav` |
 | `src/lib/auth.ts` | - |
 | `src/lib/bundle.ts` | `BundleAvailability`, `BundleItemDetail` |
 | `src/lib/cart.ts` | `GUEST_COOKIE_NAME` |
-| `src/lib/format.ts` | `formatRupiah`, `formatWIBDate`, `getTodayWIB` |
+| `src/lib/format.ts` | `formatIsiPaket`, `formatRupiah`, `formatWIBDate`, `getTodayWIB` |
 | `src/lib/kalender.ts` | `DayAvailability`, `SlotAvailability`, `getTodayStrWIB` |
 | `src/lib/nominatim.test.ts` | - |
 | `src/lib/nominatim.ts` | `HasilCariAlamat`, `NominatimPlace`, `periksaCacheBalik`, `periksaCacheCari` |
@@ -379,7 +387,7 @@
 | `src/lib/order.ts` | `OrderStatus`, `OrderStatusType`, `VALID_TRANSITIONS`, `buatLinkWa`, `generateOrderNumber`, `isValidTransition` |
 | `src/lib/pengaturan.ts` | `PengaturanTokoData` |
 | `src/lib/pricing.test.ts` | - |
-| `src/lib/pricing.ts` | `HitungTotalInput`, `HitungTotalItem`, `HitungTotalResult`, `hitungTotal` |
+| `src/lib/pricing.ts` | `AlasanOngkir`, `HitungTotalInput`, `HitungTotalItem`, `HitungTotalReason`, `HitungTotalResult`, `hitungTotal` |
 | `src/lib/prisma.ts` | `prisma` |
 | `src/lib/rate-limit.test.ts` | - |
 | `src/lib/rate-limit.ts` | `checkRateLimit` |
