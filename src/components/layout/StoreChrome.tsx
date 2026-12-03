@@ -19,7 +19,11 @@ export function StoreChrome({ user, cartCount, children }: StoreChromeProps) {
   return (
     <>
       {!diAdmin && <Navbar user={user} />}
-      <main className={diAdmin ? "" : "flex-1 pb-14 md:pb-0"}>{children}</main>
+      <main
+        className={diAdmin ? "" : "flex-1 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0"}
+      >
+        {children}
+      </main>
       {!diAdmin && <Footer />}
       {!diAdmin && <BottomNav cartCount={cartCount} user={user} />}
     </>
