@@ -19,7 +19,7 @@ export default async function AdminLayout({
   });
 
   return (
-    <div className="flex min-h-dvh bg-bg">
+    <div className="flex min-h-dvh flex-col bg-bg lg:flex-row">
       <AdminSidebar perluDicek={perluDicek} />
       <main className="min-w-0 flex-1">{children}</main>
     </div>

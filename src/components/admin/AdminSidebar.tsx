@@ -74,7 +74,7 @@ export function AdminSidebar({ perluDicek = 0 }: AdminSidebarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex h-14 border-b border-line bg-bg px-4 lg:hidden">
+      <header className="sticky top-0 z-40 flex h-[calc(3.5rem+env(safe-area-inset-top))] shrink-0 items-center border-b border-line bg-surface px-4 pt-[env(safe-area-inset-top)] lg:hidden">
         <button
           ref={toggleRef}
           type="button"
@@ -98,9 +98,9 @@ export function AdminSidebar({ perluDicek = 0 }: AdminSidebarProps) {
         ref={drawerRef}
         aria-label="Menu admin"
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface transition-transform duration-150",
-          "lg:static lg:z-auto lg:w-60 lg:min-h-dvh lg:max-w-none lg:translate-x-0",
-          open ? "translate-x-0" : "-translate-x-full"
+          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface pt-[env(safe-area-inset-top)] transition-transform duration-150",
+          "lg:static lg:z-auto lg:w-60 lg:min-h-dvh lg:max-w-none lg:translate-x-0 lg:pt-0",
+          open ? "translate-x-0" : "-translate-x-full max-lg:invisible"
         )}
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
@@ -150,7 +150,7 @@ export function AdminSidebar({ perluDicek = 0 }: AdminSidebarProps) {
             </div>
           ))}
         </nav>
-        <div className="shrink-0 space-y-2 border-t border-line p-4">
+        <div className="shrink-0 space-y-2 border-t border-line p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4">
           <Link href="/" onClick={() => setOpen(false)} className="btn-interaktif flex h-10 items-center gap-2 rounded-lg text-caption font-medium text-muted hover:bg-surface-2">
             <ChevronLeft className="h-4 w-4" /> Lihat toko
           </Link>
